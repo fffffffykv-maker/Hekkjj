@@ -2024,30 +2024,48 @@ document.getElementById('voiceRecordBtn').addEventListener('click',()=>{cancelAn
 .sidebar .nav[data-profile-page]{cursor:pointer}@media(max-width:560px){.ups-row{font-size:12px}}
 </style>
 <script id="user-profile-sections-script">
-(()=>{
- const side=document.querySelector('.sidebar'), main=document.querySelector('.layout main');
- if(!side||!main||document.getElementById('userProfileSections'))return;
- const pages=[['personal','♙','اطلاعات فردی'],['identity1','◈','هویت ۱'],['identity2','◈','هویت ۲'],['identity3','◈','هویت ۳'],['honors','✦','افتخارات'],['trainings','▤','آموزش‌ها']];
- const head=side.querySelector('.sidehead');
- const navs=pages.map(([key,icon,title])=>`<div class="nav" data-profile-page="${key}"><span class="ico">${icon}</span>${title}</div>`).join('');
- head.insertAdjacentHTML('afterend',navs);
- const root=document.createElement('section');root.id='userProfileSections';root.hidden=true;main.appendChild(root);
- const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const row=(k,v)=>`<div class="ups-row"><span>${esc(k)}</span><span>${esc(v)}</span></div>`;
- const card=(title,body)=>`<article class="ups-card"><h3>${esc(title)}</h3>${body}</article>`;
- const list=items=>`<ul class="ups-list">${items.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
- const content={
- personal:{title:'اطلاعات فردی',sub:'مشخصات ثبت‌شده',body:`<div class="ups-grid">${card('مشخصات پایه',row('نام و نام خانوادگی','علی عبدلی سرکشتی')+row('نام مستعار','امیر علی')+row('کد شناسایی','SH-2047')+row('تاریخ تولد','۱۰/۱/۶۹')+row('محل سکونت','تهران')+row('شماره تماس','—')+row('تاریخ عضویت','۲/۶/۱۳۹۳')+row('وضعیت فعالیت','—'))}${card('تحصیلات',row('مدرک اول','کارشناسی ارشد الکترونیک')+row('مدرک دوم','کارشناسی اقتصاد'))}${card('توضیحات تکمیلی',row('توضیحات','—'))}</div>`},
- identity1:{title:'هویت ۱',sub:'اطلاعات هویت اول',body:`<div class="ups-grid">${card('مشخصات هویتی',row('نام','علی عبدلی')+row('کد ملی','***-4200')+row('وضعیت تأهل','متأهل')+row('همسر','مریم عبدلی')+row('تعداد فرزند','۲'))}${card('وضعیت شغلی',row('شغل','کارمند')+row('نوع قرارداد','غیررسمی')+row('نوع همکاری','پوششی'))}</div>`},
- identity2:{title:'هویت ۲',sub:'اطلاعات هویت دوم',body:`<div class="ups-grid">${card('مشخصات هویتی',row('نام','علی محمدی')+row('کد ملی','***22863')+row('محل سکونت','شیراز')+row('وضعیت تأهل','متأهل')+row('همسر','سعیده نظری')+row('تعداد فرزند','۱'))}${card('وضعیت شغلی',row('شغل','طراح مدارهای الکتریکی')+row('نوع قرارداد','رسمی')+row('نوع همکاری','آگاهانه'))}</div>`},
- identity3:{title:'هویت ۳',sub:'اطلاعات هویت سوم',body:`<div class="ups-grid">${card('مشخصات هویتی',row('نام','علیرضا عبدلی')+row('کد ملی','520****')+row('محل سکونت','سنندج')+row('وضعیت تأهل','متأهل')+row('همسر','ریحانه موحد')+row('تعداد فرزند','۳'))}${card('وضعیت شغلی',row('شغل','آزاد')+row('نوع قرارداد','غیررسمی')+row('نوع همکاری','مستقل'))}</div>`},
- honors:{title:'افتخارات',sub:'تقدیرنامه‌ها و افتخارات',body:`<div class="ups-grid">${card('۱۰ عنوان علمی قابل ذکر',list(['نفر اول جشنواره خوارزمی','عضو برتر نخبگان کشور','پژوهشگر برتر پروژه‌های ارتباطی','استعداد برتر علوم مهندسی','چهره برتر نوآوری و خلاقیت','رتبه ممتاز در ارزیابی‌های تخصصی مجموعه','منتخب پروژه‌های راهبردی','برگزیده حوزه فناوری‌های ارتباطی','نشان ویژه نخبگان جوان','چهره تأثیرگذار در راهکارهای سازمانی']))}${card('تقدیر و انتخاب',list(['عضو ده پرسنل جوان با کمترین سن زمان جذب']))}</div>`},
- trainings:{title:'آموزش‌ها',sub:'دوره‌ها و آموزش‌های ثبت‌شده',body:`<div class="ups-grid">${card('دوره‌های آموزشی',list(['هند — روان‌شناسی نفوذ و شناخت رفتار انسانی','روسیه — تحلیل اطلاعات و ضد‌جاسوسی','چین — تحلیل راهبردی و شناخت الگوهای رفتاری','آلمان — امنیت اطلاعات و تحلیل تهدید','فرانسه — ارتباطات بین‌فردی و مذاکره','بریتانیا — تحلیل ریسک و ارزیابی منابع انسانی']))}</div>`}
- };
- function show(key){const item=content[key];if(!item)return;document.querySelectorAll('.sidebar .nav').forEach(n=>n.classList.toggle('active',n.dataset.profilePage===key));const overview=document.getElementById('overviewView'),dash=document.getElementById('dashboardView');if(overview)overview.hidden=true;if(dash)dash.hidden=true;root.hidden=false;root.innerHTML=`<div class="ups-head"><div><h1>${esc(item.title)}</h1><p>${esc(item.sub)}</p></div><span class="caseid">پرونده اطلاعاتی</span></div>${item.body}<button class="ups-back" type="button" id="upsBack">بازگشت به نمای کلی</button>`;root.querySelector('#upsBack').addEventListener('click',()=>{root.hidden=true;if(overview)overview.hidden=false;document.querySelectorAll('.sidebar .nav').forEach(n=>n.classList.toggle('active',n.dataset.page==='overview'));});}
- side.querySelectorAll('[data-profile-page]').forEach(n=>n.addEventListener('click',()=>show(n.dataset.profilePage)));
-})();
+<style>
+  @media (max-width: 768px) {
+    [class*="identity"] , .identity-tabs , .sub-nav , .nav-pills {
+      flex-direction: column !important;
+      flex-wrap: nowrap !important;
+      overflow-x: visible !important;
+    }
+  }
+  [class*="transaction"], [id*="transaction"], .transactions, .tx-list, .statement {
+    display: none !important;
+  }
+</style>
+<script>
+  (() => {
+    const fix = () => {
+      if (window.innerWidth <= 768) {
+        const bar = [...document.querySelectorAll("div,ul,nav")].find(el => {
+          const t = (el.innerText || "").replace(/\s+/g, " ");
+          return t.includes("هویت ۱") && t.includes("هویت ۲") && t.includes("هویت ۳");
+        });
+        if (bar) {
+          bar.style.display = "flex";
+          bar.style.flexDirection = "column";
+          bar.style.overflowX = "visible";
+          bar.style.gap = "8px";
+        }
+      }
+      [...document.querySelectorAll("section,div,table,ul")].forEach(el => {
+        if (el.childElementCount === 0) return;
+        const txt = (el.innerText || "").trim();
+        if ((txt.includes("تراکنش") || txt.includes("گردش حساب")) && el.offsetHeight < 900 && !txt.includes("حساب مالی")) {
+          const target = el.closest(".card,.box,table,section") || el;
+          if (!target.innerText.includes("موجودی")) target.style.display = "none";
+        }
+      });
+    };
+    document.addEventListener("DOMContentLoaded", fix);
+    setTimeout(fix, 800);
+  })();
 </script>
+ 
+
 
 </body>
 </html>

@@ -1935,11 +1935,11 @@ input,textarea{background:#091217!important;border-color:#3a4b43!important;color
  const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  function init(){
   const side=document.querySelector('.sidebar');const main=document.querySelector('.layout main');if(!side||!main||document.getElementById('financePage'))return false;
-  const nav=document.createElement('div');nav.className='nav finance-nav';nav.id='financeNav';nav.innerHTML='<span class="ico">▤</span> کارت‌ها و درخواست‌های مالی';side.insertBefore(nav,side.querySelector('.sidefoot'));
+  const nav=document.createElement('div');nav.className='nav finance-nav';nav.id='financeNav';nav.innerHTML='<span class="ico">▤</span>کارت‌ها و درخواست‌های مالی(حداکثر تراکنش در روز ۱۰میلیون تومان)';side.insertBefore(nav,side.querySelector('.sidefoot'));
   const page=document.createElement('section');page.id='financePage';page.className='finance-page';page.innerHTML=`
    <div class="crumb">خانه　/　خدمات مالی　/　کارت‌ها و درخواست‌ها</div>
    <div class="heading"><div><h1>کارت‌ها و درخواست‌های مالی</h1><p>انتخاب کارت و ثبت درخواست واریز</p></div><div class="caseid">خدمات مالی شخصی</div></div>
-   <section class="panel"><div class="paneltitle"><h2>▣ کارت‌های ثبت‌شده</h2><span>۲ کارت فعال · ۱ جای خالی</span></div><div class="finance-card-grid" id="financeCards"></div><div class="finance-note">کارت سوم به‌صورت جای خالی آماده است؛ هر زمان اطلاعات کارت بعدی را بدهی، همین قسمت تکمیل می‌شود.</div></section>
+   <section class="panel"><div class="paneltitle"><h2>▣ کارت‌های ثبت‌شده</h2><span>۲ کارت فعال · ۱ جای خالی</span></div><div class="finance-card-grid" id="financeCards"></div><div class="finance-note">در این درگاه کارتهای مسکن،ملی،ملت،صادرات،سامان و پاسارگاد،در خروجی بلو استفاده می‌شوند.</div></section>
    <section class="panel"><div class="paneltitle"><h2>＋ ثبت درخواست واریز</h2><span>فرم درخواست</span></div><form id="financeForm" class="finance-form">
     <div class="field"><label for="financeSource">کارت انتخاب‌شده</label><select id="financeSource" required><option value="">انتخاب کارت</option><option value="pasargad">بانک پاسارگاد</option><option value="blu">بلو بانک</option></select></div>
     <div class="field"><label for="financeAmount">مبلغ (تومان)</label><input id="financeAmount" inputmode="numeric" type="number" min="1000" step="1000" placeholder="مثلاً ۵۰۰۰۰۰" required></div>

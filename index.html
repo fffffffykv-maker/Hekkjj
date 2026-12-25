@@ -33,51 +33,89 @@ body {
  color:var(--text);
  font-family:Vazirmatn,sans-serif;
  min-height:100vh;
-}
+;<style>
+  .clean-bar {
+    position: fixed;
+    bottom: 16px;
+    left: 16px;
+    z-index: 99999;
+    display: flex;
+    gap: 8px;
+    background: #111827;
+    color: #fff;
+    padding: 8px 12px;
+    border-radius: 10px;
+    font-family: sans-serif;
+    font-size: 13px;
+    box-shadow: 0 6px 20px rgba(0,0,0,.25);
+  }
+  .clean-bar button {
+    border: 0;
+    border-radius: 7px;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .clean-hide-btn { background: #ef4444; color: #fff; }
+  .clean-pick-btn { background: #f59e0b; color: #111; }
+  .clean-pick-active { outline: 3px solid #fde047; }
+  .clean-hover-target { outline: 2px dashed #ef4444 !important; cursor: crosshair !important; }
+</style>
 
-button,input,textarea {
- font:inherit;
-}
+<div class="clean-bar" id="cleanBar">
+  <button class="clean-hide-btn" id="hideTransactionsBtn" type="button">حذف واریز/برداشت</button>
+  <button class="clean-pick-btn" id="pickDeleteBtn" type="button">حذف دستی با کلیک</button>
+</div>
 
-.app {
- max-width:1180px;
- margin:auto;
- padding:22px;
-}
+<script>
+(function () {
+  const keywords = ['واریز', 'برداشت', 'کارکرد', 'تراکنش', 'مانده', 'ریال', 'تومان'];
+  let pickMode = false;
+  let lastHovered = null;
 
-.top {
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:15px;
- padding:15px 20px;
- background:#0d192a;
- border:1px solid var(--line);
- border-radius:16px;
- margin-bottom:22px;
-}
+  function hideTransactionBlocks() {
+    const candidates = document.querySelectorAll('tr, li, .row, .item, .card, .transaction, section, div');
+    candidates.forEach(el => {
+      if (el.closest('#cleanBar')) return;
+      const text = (el.innerText || '').trim();
+      if (!text || text.length > 400) return;
 
-.brand {
- display:flex;
- align-items:center;
- gap:13px;
- font-weight:800;
- font-size:18px;
-}
+      const hitCount = keywords.filter(k => text.includes(k)).length;
+      const hasAmount = /[\d,٬]+/.test(text);
+      if (hitCount >= 1 && hasAmount && el.children.length <= 8) {
+        el.remove();
+      }
+    });
+  }
 
-.logo {
- width:42px;
- height:42px;
- border-radius:12px;
- background:linear-gradient(145deg,#2c69bb,#1d3d6c);
- display:grid;
- place-items:center;
- font-size:22px;
-}
+  document.getElementById('hideTransactionsBtn').addEventListener('click', hideTransactionBlocks);
 
-.topmeta {
- display:flex;
- align-items:center;
+  const pickBtn = document.getElementById('pickDeleteBtn');
+  pickBtn.addEventListener('click', () => {
+    pickMode = !pickMode;
+    pickBtn.classList.toggle('clean-pick-active', pickMode);
+    if (!pickMode && lastHovered) {
+      lastHovered.classList.remove('clean-hover-target');
+      lastHovered = null;
+    }
+  });
+
+  document.addEventListener('mouseover', (e) => {
+    if (!pickMode || e.target.closest('#cleanBar')) return;
+    if (lastHovered) lastHovered.classList.remove('clean-hover-target');
+    lastHovered = e.target;
+    lastHovered.classList.add('clean-hover-target');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!pickMode || e.target.closest('#cleanBar')) return;
+    e.preventDefault();
+    e.stopPropagation();
+    e.target.remove();
+  }, true);
+})();
+</script>
+
  gap:14px;
  color:var(--muted);
  font-size:13px;
